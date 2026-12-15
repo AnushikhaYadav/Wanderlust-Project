@@ -20,9 +20,9 @@ const {cloudinary,storage}= require("../cloudinary");
 const upload = multer({storage});
 
 
-rout.get("/", (req, res) => {
-    res.redirect("/listing");
-});
+// rout.get("/", (req, res) => {
+//     res.redirect("/listing");
+// });
 
 //for create new 
 rout.get("/listing/new",isLoggedIn,(req,res)=>{
