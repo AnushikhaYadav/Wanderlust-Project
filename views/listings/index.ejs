@@ -1,0 +1,149 @@
+
+<% layout("/layout/boilerplate") %>
+ <body>
+<!-- <h3>All Listings</h3> -->
+
+<!-- for filters -->
+ <div id="filters">
+
+<a href="/listing/category/Trending">
+  <div class="filter">
+     <div>
+      <i class="fa-solid fa-fire"></i>
+    </div>
+    <p>Trending</p>
+  </div>
+</a>
+
+
+<a href="/listing/category/Iconic Cities"><div class="filter">
+    <div>
+      <i class="fa-solid fa-mountain-city"></i>
+    </div>
+    <p>Iconic cities</p>
+  </div>
+</a>
+
+<a href="/listing/category/Mountains"> <div class="filter">
+    <div>
+    <i class="fa-solid fa-mountain"></i>
+    </div>
+    <p>Mountains</p>
+  </div>
+</a>
+
+<a href="/listing/category/Castles"><div class="filter">
+     <div>
+     <i class="fa-brands fa-fort-awesome"></i>
+     </div>
+    <p>Castles</p>
+  </div>
+</a>
+
+<a href="/listing/category/Arctic">  
+   <div class="filter">
+    <div>
+     <i class="fa-solid fa-snowflake"></i>
+     </div>
+    <p>Arctic</p>
+   </div>
+</a>
+
+<a href="/listing/category/Camping"><div class="filter">
+    <div>
+    <i class="fa-solid fa-campground"></i>
+     </div>
+    <p>Camping</p>
+    </div>
+</a>
+
+<a href="/listing/category/Farms"> <div class="filter">
+    <div>
+     <i class="fa-solid fa-tractor"></i>
+     </div>
+    <p>Farms </p>
+  </div>
+</a>
+
+ <a href="/listing/category/Beachfront">
+ <div class="filter">
+    <div>
+      <i class="fa-solid fa-water"></i>
+    </div>
+    <p>Beachfront</p>
+ </div>
+</a>
+
+<a href="/listing/category/Skiing">
+   <div class="filter">
+      <div>
+       <i class="fa-solid fa-person-skiing"></i>
+      </div>
+      <p>Skiing</p>
+   </div>
+</a>
+           
+<a href="/listing/category/Beach">
+  <div class="filter">
+    <div><i class="fa-solid fa-umbrella-beach"></i></div>
+    <p>Beach</p>
+</div>
+</a>
+            
+<a href="/listing/category/Cabins">
+  <div class="filter">
+    <div><i class="fa-solid fa-tree"></i></div>
+    <p>Cabins</p>
+  </div>
+</a>
+  
+<a href="/listing/category/Amazing Pools">
+  <div class="filter">
+    <div><i class="fa-solid fa-person-swimming"></i></div>
+    <p>Amazing Pools</p>
+  </div>
+</a>
+
+<!-- switch -->
+ <div class="tax-toggle">
+   <div class="form-check form-check-reverse form-switch  S-info">
+     <label class="form-check-label" for="switchMdLabel">Display total Amount</label>
+      <input 
+        class="form-check-input"
+        type="checkbox"  
+        id="switchMdLabel" 
+        role="switch" 
+      />
+   </div>
+ </div>
+</div>
+
+
+<div class="row  row-cols-lg-3  row-cols-md-2   row-cols-sm-1 gx-3 mt-3">
+<% for(let li of Allists){ %>
+  <a class="card-link" href="/listing/<%= li._id %>">
+        <div class="card  listing-card col" >
+        <img
+         src="<%= li.image.url %>"
+         class="card-img-top"
+         alt="listing_image"
+         style="height: 12rem;"
+        />
+         <div class="card-img-overlay"></div>
+         <div class="card-body">
+
+         <p class="card-text">
+         <b><%= li.title %></b>  <br>
+           <%= li.price != null ? li.price.toLocaleString("en-IN") : "Price not available" %>/night 
+<i class="tax-info">&nbsp; &nbsp;+18% GST</i><br>
+         </p>
+       </div>
+      </div>
+  </a>
+<% } %>
+
+</div>
+  </body>
+<script src="/js/tax.js">
+ 
+</script>

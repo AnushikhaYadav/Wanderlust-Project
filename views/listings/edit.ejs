@@ -1,0 +1,69 @@
+<%layout("/layout/boilerplate")%>
+
+  <div class="row mt-3">
+    <div class="col  col-md-8 offset-md-2">
+      <!-- br br -->
+      <h3 >Edit your  list</h3>
+      <form method="POST" action="/listing/<%= list._id%>?_method=PUT" enctype="multipart/form-data">
+       <div class="mb-3" >
+          <label for="Title" class="form-label">Title</label>
+          <input type="text" name ="listing[title]" value="<%=list.title%>" class="form-control">
+       </div>
+
+       <div  class="mb-3">
+          <label for="Description" class="form-label">Description</label>
+          <textarea  name ="listing[description]"   class="form-control"> <%=list.description%></textarea>
+       </div>
+
+      <div class="mb-3">
+         Original Image <br>
+         <img src="<%=  originalImgUrl%>">
+      </div>
+
+       <div  class="mb-3">
+         <label for="image" class="form-label">upload New Image </label>
+         <input type="file" 
+         name ="listing[image]" 
+         class="form-control"
+         >
+       </div>
+
+  <div class="mb-3">
+    <label for="category" class="form-label">Category</label>
+    <select name="listing[category]" class="form-select">
+        <% let categories = [
+            "Trending", "Rooms", "Iconic Cities", "Mountains",
+            "Castles", "Arctic", "Camping", "Farms",
+            "Beachfront", "Skiing", "Beach", "Cabins",
+            "Amazing Pools"
+        ]; %>
+
+        <% for(let cat of categories) { %>
+            <option value="<%= cat %>" <%= list.category === cat ? "selected" : "" %>>
+                <%= cat %>
+            </option>
+        <% } %>
+    </select>
+</div>
+
+
+       <div class="row mb-0 mb-3">
+          <div class="col-4">
+              <label for="price" class="form-label">Price</label>
+              <input type="number" name ="listing[price]" value="<%=list.price%>"  class="form-control">
+          </div>
+          <div class="col-8">
+              <label for="country" class="form-label">Country</label>
+              <input type="text" name ="listing[country]"value="<%=list.country%>"  class="form-control">
+          </div>
+      </div>
+      <div class="mb-3" >
+        <label for="location" class="form-label">Location</label>
+        <input type="text" name ="listing[location]" value="<%=list.location%>"  class="form-control">
+      </div>
+
+      <button class="btn btn-dark edit-btn mt-3">Edit</button>
+    </form>
+   </div>
+  </div>
+

@@ -1,0 +1,43 @@
+<% layout("layout/boilerplate")%>
+
+<div class="row mt-3">
+    <h1 class="col col-lg-6  col-md-7 offset-3">SignUp on Wonderlust</h1>
+    <div class="col col-6 offset-3">
+        <form action="/signup" method="POST">
+            <div class="mb-3 mt-3">
+                <label for="UserName" class="form-label">UserName</label>
+                <input 
+                  type="text"
+                  class="form-control"
+                  id="UserName"
+                  name="username"
+                  placeholder="Enter name"
+                  required
+                  >
+            </div>
+             <div class="mb-3">
+                <label for="Useremail" class="form-label">Email</label>
+                <input 
+                  type="email"
+                  class="form-control"
+                  id="Useremail"
+                  name="email"
+                  placeholder="Enter Email"
+                  required
+                  >
+            </div>
+             <div class="mb-3">
+                <label for="Userpassword" class="form-label">Userpassword</label>
+                <input 
+                  type="password"
+                  class="form-control"
+                  id="Userpassword"
+                  name="password"
+                  placeholder="Enter password"
+                  required
+                  >
+            </div>
+            <button class="btn btn-success mb-3">SignUp</button>
+        </form>
+    </div>
+</div>
